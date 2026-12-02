@@ -1,0 +1,11 @@
+{
+  "slug": "ticket-queue-triage",
+  "title": "Ticket queue triage",
+  "category": "support",
+  "summary": "Triages a whole support queue at once: category, priority and team for every ticket, urgent first, with a short list for a person to check.",
+  "takes": "A ticket export (CSV or JSON)",
+  "gives": "A triaged CSV, a review list and counts",
+  "icon": "mail",
+  "needs": { "web": false, "connections": [], "secrets": [] },
+  "targets": ["workflows"]
+}

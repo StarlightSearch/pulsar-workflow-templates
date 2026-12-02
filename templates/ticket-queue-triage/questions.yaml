@@ -1,0 +1,31 @@
+context: A customer support ticket sent to a software company's helpdesk. Fields are the ticket's subject, body and sender.
+questions:
+  category:
+    type: choice
+    instructions: What is the root cause of this ticket?
+    criteria:
+      bug: something that used to work, or should work, is failing or erroring
+      how_to: the customer asks how to do something the product already does
+      feature_request: the customer asks for something the product does not do
+      billing: charges, refunds, invoices, plans or payment methods
+      account: login, access, passwords, two-factor, users or profile settings
+      security: data exposure, a suspected breach, a vulnerability or suspicious activity
+      other: none of the above fits, or the ticket is spam or empty
+  priority:
+    type: score
+    instructions: How urgent is this ticket for the customer?
+    levels:
+      - low: a question, feedback, a cosmetic issue, a feature request or spam
+      - normal: something is wrong but the customer can still work, or one person is affected
+      - high: a core task is blocked for the customer with no workaround, or money or payroll is at risk
+      - urgent: the product is down for many users, data is lost or exposed, or an account may be compromised
+  route:
+    type: choice
+    instructions: Which team should own this ticket?
+    criteria:
+      tier_1: questions, how-to, simple account changes, thanks and spam
+      tier_2: a problem where the ticket does not show what is wrong or whether it is a defect
+      engineering: errors, outages, crashes, wrong data or a feature that stopped working
+      product: a feature request or a suggestion about how the product should work
+      security: data exposure, a suspected breach, a vulnerability or a login the customer did not make
+      billing: refunds, cancellations, disputes, discounts and charges only the billing team can change
